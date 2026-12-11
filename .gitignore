@@ -3,3 +3,6 @@
 __pycache__
 .anvil-data
 /.anvil/
+
+# Archive folders stay on the PC only
+archive/
