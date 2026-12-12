@@ -3,6 +3,10 @@
 __pycache__
 .anvil-data
 /.anvil/
+.opencode/
+agents.md
+opencode.json
+graphify-out/
 
 # Archive folders stay on the PC only
 archive/
