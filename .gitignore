@@ -10,3 +10,5 @@ graphify-out/
 
 # Archive folders stay on the PC only
 archive/
+.env
+.pytest_cache/
