@@ -53,6 +53,10 @@ db_schema:
       client_hidden: true
       name: mfa
       type: simpleObject
+    - admin_ui: {order: 8, width: 200}
+      client_hidden: true
+      name: role
+      type: string
     indexes: []
     server: full
     title: Users
@@ -74,7 +78,7 @@ services:
 - client_config: {enable_v2: true}
   server_config: {}
   source: /runtime/services/tables.yml
-- client_config: {allow_remember_me: true, allow_signup: false, confirm_email: false, enable_automatically: true, mfa_timeout_days: 0.02083, remember_me_days: 0.02083, require_mfa: true, require_secure_passwords: true, use_email: true, use_google: true, use_token: true}
+- client_config: {allow_mfa_email_reset: true, allow_remember_me: false, allow_signup: false, confirm_email: true, enable_automatically: true, mfa_timeout_days: 0, require_mfa: true, require_secure_passwords: true, use_email: true, use_facebook: false, use_google: false, use_microsoft: false, use_saml: false, use_token: false}
   server_config: {user_table: users}
   source: /runtime/services/anvil/users.yml
 - client_config: {}

@@ -12,3 +12,21 @@ graphify-out/
 archive/
 .env
 .pytest_cache/
+
+# PDLF standard lines
+.env.*
+*.pem
+*.key
+credentials*.json
+__pycache__/
+.venv/
+venv/
+test-results/
+*.junit.xml
+.coverage
+htmlcov/
+.gbrain/
+.gstack/
+Thumbs.db
+.DS_Store
+*.log

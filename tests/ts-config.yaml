@@ -1,0 +1,90 @@
+# Mybizz test suite: configuration of tools/ts_scan.py for one app.
+# Copy to the app repository as tests/ts-config.yaml at Step 11.
+# Step 32 fills it from the scanner settings Step 31 plans; Step 34 checks it.
+
+# app1 | app2 | app3 | client_instance. mb-5-mgmt uses app1.
+role: app1
+
+# Decorators that apply the access rule to a server function (ST-02).
+access_decorators: [require_role, require_permission]
+
+# Decorators or calls that apply the rate limit (ST-02).
+rate_limit_markers: [require_role, require_permission, check_rate]
+
+# Server functions that are intentionally public, each with its reason in the
+# access matrix (ST-02).
+public_functions: []
+
+# The access matrix the decorators' roles are compared with (ST-02), as a path
+# from the app folder, for example
+# ../mb-3-cs-project-library/docs-local/design/app1/access-matrix.yaml
+access_matrix: ""
+
+# HTTP endpoint paths (ST-02).
+public_endpoints: []
+webhook_paths: []
+management_paths: []
+
+# Modules with a single, named role.
+vault_module: ""        # the only reader of Anvil Secrets (ST-03)
+constants_module: ""    # the only place for addresses and fixed values (ST-10)
+outbound_module: ""     # the only caller of third-party services (ST-09)
+
+# Pure modules: no Anvil, no data, no side effects (ST-10, LG-06).
+pure_modules: []
+
+# Anvil dependency apps by app id (ST-10): m3-custom-theme and routing;
+# for App 3 and client instances, App 2 as well (app2_app_id).
+approved_dependencies: ["UGGJBAZUZ74XZ7VU", "3PIDO5P3H4VPEMPL"]
+app2_app_id: ""
+
+# Core tables that carry the metadata column (ST-07). Step 17 may fill it, with
+# every table whose schema.md gives it metadata, before it runs the scanner.
+core_tables: []
+
+# The common part stands alone (ST-15). The app's packages by the part Step 31
+# marks them with, each as its folder under client_code or server_code, for
+# example [auth, server_auth]. Both lists empty: the import check is skipped.
+common_packages: []
+trade_packages: []
+
+# The application's tables and their marks (ST-15), as a path from the app
+# folder, for example
+# ../mb-3-cs-project-library/docs-local/application-schema.md
+# Each table has its own heading and, under it, the line **Part:** common or
+# **Part:** trade. Empty: the table-link check is skipped.
+application_schema: ""
+
+# Tables the access matrix approves as client-readable views (ST-07).
+approved_client_views: []
+
+# The theme's component inventory (ST-11): a copy of
+# m3-custom-theme-project-library/docs/component-inventory.yaml, kept in tests/
+# and replaced whenever the theme version changes. Every theme component, layout,
+# slot, property, event and writeback in a form is checked against it.
+component_inventory: tests/component-inventory.yaml
+theme_app_id: UGGJBAZUZ74XZ7VU
+theme_package: m3
+
+# Anvil standard components forms may use (ST-11): only those the theme has no
+# component for (spec-ui-standards section 3).
+approved_components: [ColumnPanel, FlowPanel, LinearPanel, RepeatingPanel, DataGrid, DataRowPanel, GridPanel, Image, Spacer, Timer, Plot, RichText]
+
+# Users service and app settings (ST-12), as f-001 specification 1.1 sets them.
+max_mfa_timeout_days: 0
+allow_embedding: false
+allow_signup: false
+
+# True for mb-5-mgmt only: its screens are in English; its emails are not (ST-14).
+screens_english_only: false
+
+# GitHub sources for the local runtime's dependency checkouts (ts_local.sh
+# clones each dependency at the tag or branch declared in anvil.yaml).
+dependency_sources:
+  "UGGJBAZUZ74XZ7VU": "https://github.com/sassycomapp/m3-custom-theme.git"
+  "3PIDO5P3H4VPEMPL": "https://github.com/anvil-works/routing.git"
+
+# The addresses ts_signin.py and ts_load.py may open, beside the local runtime.
+signin_addresses:
+  hosted_app1: ""   # https://....anvil.app; emptied for Mgmt once it is live
+  test_client: ""   # https address of the test client instance, from Step 51
