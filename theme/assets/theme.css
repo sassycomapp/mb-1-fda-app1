@@ -32,6 +32,7 @@ body {
 
 .page-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
@@ -257,21 +258,6 @@ textarea.anvil-text-area:disabled,
 .anvil-checkbox input:disabled,
 .anvil-radio input:disabled {
   cursor: not-allowed;
-}
-
-@media (max-width: 760px) {
-  .page-header {
-    display: block;
-  }
-
-  .page-actions {
-    justify-content: flex-start;
-    margin-top: 18px;
-  }
-
-  .anvil-role-h1 {
-    font-size: 28px;
-  }
 }
 
 /* Built-in dialogs, including the Users login form, and notifications. */

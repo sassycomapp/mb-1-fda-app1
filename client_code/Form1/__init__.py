@@ -8,8 +8,10 @@ from anvil.tables import app_tables
 import anvil.users
 from routing import router
 import m3.components as m3
+from ..shared.translations import translate_form
 
 
 class Form1(Form1Template):
   def __init__(self, **properties):
     super().__init__(**properties)
+    translate_form(self)

@@ -1,0 +1,3 @@
+PHRASES = {
+  "home.title": "Home",
+}
