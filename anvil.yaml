@@ -1808,28 +1808,6 @@ db_schema:
     indexes: []
     server: full
     title: Files
-  health_log:
-    client: none
-    columns:
-    - admin_ui: {order: 0, width: 200}
-      client_hidden: false
-      name: timestamp
-      type: datetime
-    - admin_ui: {order: 1, width: 200}
-      client_hidden: false
-      name: status
-      type: string
-    - admin_ui: {order: 2, width: 200}
-      client_hidden: false
-      name: metrics
-      type: simpleObject
-    - admin_ui: {order: 3, width: 200}
-      client_hidden: false
-      name: created_at
-      type: datetime
-    indexes: []
-    server: full
-    title: Health log
   help_outbox:
     client: none
     columns:
