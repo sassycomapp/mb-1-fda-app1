@@ -40,7 +40,7 @@ app2_app_id: ""
 
 # Core tables that carry the metadata column (ST-07). Step 17 may fill it, with
 # every table whose schema.md gives it metadata, before it runs the scanner.
-core_tables: []
+core_tables: [activity_log, bookings, business_profile, contacts, email_messages, files, leads, messages, policies, policy_clauses, recurring_series, services, users]
 
 # The common part stands alone (ST-15). The app's packages by the part Step 31
 # marks them with, each as its folder under client_code or server_code, for
@@ -53,7 +53,7 @@ trade_packages: []
 # ../mb-3-cs-project-library/docs-local/application-schema.md
 # Each table has its own heading and, under it, the line **Part:** common or
 # **Part:** trade. Empty: the table-link check is skipped.
-application_schema: ""
+application_schema: "../mb-1-fda-project-library/docs-local/application-schema.md"
 
 # Tables the access matrix approves as client-readable views (ST-07).
 approved_client_views: []
