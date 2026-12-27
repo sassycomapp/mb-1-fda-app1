@@ -1,5 +1,277 @@
 allow_embedding: false
 db_schema:
+  action_queue:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      client_hidden: false
+      name: item_type
+      type: string
+    - admin_ui: {order: 1, width: 200}
+      client_hidden: false
+      name: dedupe_key
+      type: string
+    - admin_ui: {order: 2, width: 200}
+      client_hidden: false
+      name: detail
+      type: string
+    - admin_ui: {order: 3, width: 200}
+      client_hidden: false
+      name: priority
+      type: string
+    - admin_ui: {order: 4, width: 200}
+      client_hidden: false
+      name: title
+      type: string
+    - admin_ui: {order: 5, width: 200}
+      client_hidden: false
+      name: contact_id
+      target: contacts
+      type: link_single
+    - admin_ui: {order: 6, width: 200}
+      client_hidden: false
+      name: lead_id
+      target: leads
+      type: link_single
+    - admin_ui: {order: 7, width: 200}
+      client_hidden: false
+      name: message_id
+      target: messages
+      type: link_single
+    - admin_ui: {order: 8, width: 200}
+      client_hidden: false
+      name: assigned_to_id
+      target: users
+      type: link_single
+    - admin_ui: {order: 9, width: 200}
+      client_hidden: false
+      name: status
+      type: string
+    - admin_ui: {order: 10, width: 200}
+      client_hidden: false
+      name: snoozed_until
+      type: datetime
+    - admin_ui: {order: 11, width: 200}
+      client_hidden: false
+      name: closed_by_id
+      target: users
+      type: link_single
+    - admin_ui: {order: 12, width: 200}
+      client_hidden: false
+      name: close_note
+      type: string
+    - admin_ui: {order: 13, width: 200}
+      client_hidden: false
+      name: escalated_at
+      type: datetime
+    - admin_ui: {order: 14, width: 200}
+      client_hidden: false
+      name: closed_at
+      type: datetime
+    - admin_ui: {order: 15, width: 200}
+      client_hidden: false
+      name: created_at
+      type: datetime
+    - admin_ui: {order: 16, width: 200}
+      client_hidden: false
+      name: updated_at
+      type: datetime
+    indexes: []
+    server: full
+    title: Action queue
+  activity_log:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      client_hidden: false
+      name: actor
+      type: string
+    - admin_ui: {order: 1, width: 200}
+      client_hidden: false
+      name: user_id
+      target: users
+      type: link_single
+    - admin_ui: {order: 2, width: 200}
+      client_hidden: false
+      name: actor_role
+      type: string
+    - admin_ui: {order: 3, width: 200}
+      client_hidden: false
+      name: action_type
+      type: string
+    - admin_ui: {order: 4, width: 200}
+      client_hidden: false
+      name: object_type
+      type: string
+    - admin_ui: {order: 5, width: 200}
+      client_hidden: false
+      name: object_id
+      type: string
+    - admin_ui: {order: 6, width: 200}
+      client_hidden: false
+      name: changes
+      type: simpleObject
+    - admin_ui: {order: 7, width: 200}
+      client_hidden: false
+      name: description
+      type: string
+    - admin_ui: {order: 8, width: 200}
+      client_hidden: false
+      name: metadata
+      type: simpleObject
+    - admin_ui: {order: 9, width: 200}
+      client_hidden: false
+      name: created_at
+      type: datetime
+    - admin_ui: {order: 10, width: 200}
+      client_hidden: false
+      name: ip_address
+      type: string
+    indexes: []
+    server: full
+    title: Activity log
+  ai_usage:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      client_hidden: false
+      name: purpose
+      type: string
+    - admin_ui: {order: 1, width: 200}
+      client_hidden: false
+      name: provider
+      type: string
+    - admin_ui: {order: 2, width: 200}
+      client_hidden: false
+      name: model
+      type: string
+    - admin_ui: {order: 3, width: 200}
+      client_hidden: false
+      name: input_tokens
+      type: number
+    - admin_ui: {order: 4, width: 200}
+      client_hidden: false
+      name: output_tokens
+      type: number
+    - admin_ui: {order: 5, width: 200}
+      client_hidden: false
+      name: cost
+      type: number
+    - admin_ui: {order: 6, width: 200}
+      client_hidden: false
+      name: outcome
+      type: string
+    - admin_ui: {order: 7, width: 200}
+      client_hidden: false
+      name: created_at
+      type: datetime
+    indexes: []
+    server: full
+    title: Ai usage
+  availability_exceptions:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      client_hidden: false
+      name: practitioner_id
+      target: users
+      type: link_single
+    - admin_ui: {order: 1, width: 200}
+      client_hidden: false
+      name: exception_date
+      type: date
+    - admin_ui: {order: 2, width: 200}
+      client_hidden: false
+      name: start_time
+      type: string
+    - admin_ui: {order: 3, width: 200}
+      client_hidden: false
+      name: end_time
+      type: string
+    - admin_ui: {order: 4, width: 200}
+      client_hidden: false
+      name: is_available
+      type: bool
+    - admin_ui: {order: 5, width: 200}
+      client_hidden: false
+      name: reason
+      type: string
+    - admin_ui: {order: 6, width: 200}
+      client_hidden: false
+      name: created_at
+      type: datetime
+    - admin_ui: {order: 7, width: 200}
+      client_hidden: false
+      name: updated_at
+      type: datetime
+    indexes: []
+    server: full
+    title: Availability exceptions
+  availability_rules:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      client_hidden: false
+      name: practitioner_id
+      target: users
+      type: link_single
+    - admin_ui: {order: 1, width: 200}
+      client_hidden: false
+      name: day_of_week
+      type: number
+    - admin_ui: {order: 2, width: 200}
+      client_hidden: false
+      name: start_time
+      type: string
+    - admin_ui: {order: 3, width: 200}
+      client_hidden: false
+      name: end_time
+      type: string
+    - admin_ui: {order: 4, width: 200}
+      client_hidden: false
+      name: is_active
+      type: bool
+    - admin_ui: {order: 5, width: 200}
+      client_hidden: false
+      name: created_at
+      type: datetime
+    - admin_ui: {order: 6, width: 200}
+      client_hidden: false
+      name: updated_at
+      type: datetime
+    indexes: []
+    server: full
+    title: Availability rules
+  booking_metadata_schemas:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      client_hidden: false
+      name: schema_name
+      type: string
+    - admin_ui: {order: 1, width: 200}
+      client_hidden: false
+      name: booking_type
+      type: string
+    - admin_ui: {order: 2, width: 200}
+      client_hidden: false
+      name: field_definitions
+      type: simpleObject
+    - admin_ui: {order: 3, width: 200}
+      client_hidden: false
+      name: is_active
+      type: bool
+    - admin_ui: {order: 4, width: 200}
+      client_hidden: false
+      name: created_at
+      type: datetime
+    - admin_ui: {order: 5, width: 200}
+      client_hidden: false
+      name: updated_at
+      type: datetime
+    indexes: []
+    server: full
+    title: Booking metadata schemas
   bookings:
     client: none
     columns:
